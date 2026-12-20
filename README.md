@@ -1,2 +1,7 @@
-# cupid-my-game
-My Game, a LÖVE game made with Cupid
+# My Game
+
+[![My Game](https://cupid.hackclub.com/api/games/qpx5bmt2sc/thumbnail.png?v=ba291ce7afbb)](https://cupid.hackclub.com/play/qpx5bmt2sc)
+
+**[Play it on Cupid](https://cupid.hackclub.com/play/qpx5bmt2sc)**
+
+Made with [Cupid](https://cupid.hackclub.com), a Hack Club program, in [LÖVE](https://love2d.org). Cupid updates this repository each time a devlog is posted from the game’s editor, so changes made here on GitHub are replaced by the next one. To write your own README, add a README.md to the game in the editor.
