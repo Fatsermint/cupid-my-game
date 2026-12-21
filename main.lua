@@ -56,8 +56,8 @@ end
 
 function love.update(dt)
   if status.game then
-    local distange = math.abs((player.x - player2.x) + player.y - player2.y)
-    if distange < 1 then
+    local distange = math.abs(player.x - player2.x) + math.abs(player.y - player2.y)
+    if distange < 32 then
       return
     end
     local dx, dy = 0, 0
@@ -86,7 +86,6 @@ function love.update(dt)
 
 
     if otherPlayer.computer then
-      print("wpr")
       local steps = {}
       local posDifference = {x= 0, y= 0}
       posDifference.x = player.x - player2.x
@@ -97,17 +96,19 @@ function love.update(dt)
       dx = (posDifference.x / distance)* dt * player2.speed
       dy = (posDifference.y / distance)* dt* player2.speed
 
-      player2.x = player2.x + dx
-      if hitsWalls(player2) then
-        player2.x = player2.x -dx
-        player2.y = player2.y +5
 
+      if hitsWalls(player2) then
+        player2.x = player2.x + (dx *0.1)
+
+      else
+        player2.x = player2.x + dx
       end
-      player2.y  = player2.y + dy
 
       if hitsWalls(player2) then
-        player2.y = player2.y -dy
-        player2.x = player2.x +5
+        player2.y = player2.y +(dy *0.1)
+      else
+        player2.y  = player2.y + dy
+
       end
 
     end
