@@ -3,6 +3,7 @@ local player = {x=120, y=284, w=32, h=32, speed=350}
 local player2 = {x=684, y=284, w=32, h=32, speed=300}
 local tag = {}
 local status = {start=true, game = false, ending = false}
+local otherPlayer = {player = false, computer = true}
 local WIDTH, HEIGHT = 800,800
 local walls ={
   { x = 0, y = 0, w = WIDTH, h = 40 },
@@ -40,6 +41,9 @@ function love.draw()
     love.graphics.setColor(0, 1, 0.6)
 
     love.graphics.rectangle("fill", player2.x, player2.y, player2.w, player2.h)
+
+    --scores
+    love.graphics.print("Score", 0,0,0, 1.5,1.5)
   end
   if status.start then
     local w,h = love.graphics.getDimensions()
@@ -53,7 +57,7 @@ end
 function love.update(dt)
   if status.game then
     local distange = math.abs((player.x - player2.x) + player.y - player2.y)
-    if ((player.x - player2.x) + (player.y -player2.y)) > 6 then
+    if distange < 1 then
       return
     end
     local dx, dy = 0, 0
@@ -71,24 +75,44 @@ function love.update(dt)
     if hitsWalls(player) then
       player.y = player.y -dy
     end
-    local dx, dy = 0, 0
-    if love.keyboard.isDown("left")then dx = -player2.speed * dt end
-    if love.keyboard.isDown("right")then dx = player2.speed * dt end
-    if love.keyboard.isDown("up")then dy = -player2.speed * dt end
-    if love.keyboard.isDown("down")then dy = player2.speed * dt end
-
-    player2.x  = player2.x + dx
-    if hitsWalls(player2) then
-      player2.x = player2.x -dx
+    if otherPlayer.player then
+      local dx, dy = 0, 0
+      if love.keyboard.isDown("left")then dx = -player2.speed * dt end
+      if love.keyboard.isDown("right")then dx = player2.speed * dt end
+      if love.keyboard.isDown("up")then dy = -player2.speed * dt end
+      if love.keyboard.isDown("down")then dy = player2.speed * dt end
     end
-    player2.y  = player2.y + dy
 
-    if hitsWalls(player2) then
-      player2.y = player2.y -dy
+
+
+    if otherPlayer.computer then
+      print("wpr")
+      local steps = {}
+      local posDifference = {x= 0, y= 0}
+      posDifference.x = player.x - player2.x
+      posDifference.y = player.y - player2.y
+      local distance = math.sqrt(posDifference.x ^2 + posDifference.y ^2 )
+
+      print("player 1 pos", player.x, player.y, "player 2 pos", player2.x, player2.y, "player difference pos", posDifference.x, posDifference.y)
+      dx = (posDifference.x / distance)* dt * player2.speed
+      dy = (posDifference.y / distance)* dt* player2.speed
+
+      player2.x = player2.x + dx
+      if hitsWalls(player2) then
+        player2.x = player2.x -dx
+        player2.y = player2.y +5
+
+      end
+      player2.y  = player2.y + dy
+
+      if hitsWalls(player2) then
+        player2.y = player2.y -dy
+        player2.x = player2.x +5
+      end
+
     end
   end
   if status.start then
     if love.keyboard.isDown("space") then status.game = true status.start = false end
   end
-
 end
